@@ -1,3 +1,7 @@
+import styles from "./PrylKort.module.css"
+import { formatPris } from "../utils/format.ts";
+import StatusBadge from "./StatusBadge.tsx";
+import Button from "./Button.tsx";
 // Steg 4 · Kortet får riktig data via props: ett objekt av typen Pryl.
 // UPPGIFT: Bygg <article className={styles.kort}> med:
 //   - <div className={styles.bild} aria-hidden="true"> med pryl.emoji
@@ -14,6 +18,15 @@ type PrylKortProps = {
 };
 
 export default function PrylKort({ pryl }: PrylKortProps) {
-  void pryl;
-  return <div>PrylKort kommer här</div>;
+  return (
+    <article className={styles.kort}>
+      <div className={styles.bild} aria-hidden="true">{pryl.emoji}</div>
+      <h3>{pryl.namn}</h3>
+      <p className={styles.kategori}>{pryl.kategori}</p>
+      <p className={styles.agare}>Ägare: {pryl.agare}</p>
+      <p className={styles.pris}>{formatPris(pryl.prisPerDag)} per dag</p>
+      <StatusBadge ledig={pryl.ledig} />
+      <Button disabled={!pryl.ledig}>Låna</Button>
+    </article>
+  );
 }
